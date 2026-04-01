@@ -1,0 +1,136 @@
+/* booking.css - Elite Glassmorphism Modal */
+.booking-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(58, 46, 46, 0.4); 
+    backdrop-filter: blur(25px);
+    z-index: 2000;
+    display: none; /* Controlled by JS */
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    padding: 60px;
+    position: relative;
+    box-shadow: 0 100px 200px rgba(0,0,0,0.1);
+    transform: translateY(40px);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booking-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.close-modal {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 2rem;
+    color: var(--text-espresso);
+    cursor: pointer;
+    line-height: 1;
+    font-weight: 200;
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--text-espresso);
+    margin-bottom: 10px;
+}
+
+.modal-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    font-weight: 800;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-label {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.form-input {
+    background: #f9f9f9;
+    border: 1px solid rgba(0,0,0,0.05);
+    padding: 18px 25px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-espresso);
+    transition: border 0.3s ease;
+    outline: none;
+    appearance: none; /* Modern select appearance */
+}
+
+select.form-input {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23c48c71' d='M10.293 3.293 6 7.586 1.707 3.293A1 1 0 0 0 .293 4.707l5 5a1 1 0 0 0 1.414 0l5-5a1 1 0 1 0-1.414-1.414Z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 25px center;
+}
+
+.form-input:focus {
+    border-color: var(--accent-gold);
+    background: #fff;
+}
+
+.btn-form-submit {
+    margin-top: 20px;
+    background: var(--text-espresso);
+    color: white;
+    padding: 22px;
+    border: none;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-form-submit:hover {
+    background: var(--accent-gold);
+    letter-spacing: 8px;
+}
+
+@media (max-width: 768px) {
+    .modal-content { padding: 40px 30px; }
+    .modal-title { font-size: 2.2rem; }
+}
